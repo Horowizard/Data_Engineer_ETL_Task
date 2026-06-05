@@ -1,0 +1,208 @@
+2026-06-05 12:10:45,736 | INFO | Logging started
+2026-06-05 12:10:45,737 | INFO | Starting pipeline
+2026-06-05 12:10:45,737 | INFO | Updating station mappings
+2026-06-05 12:10:46,084 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-05 12:10:46,085 | INFO | Checking station mapping for energy plant: mažeikiai_wf
+2026-06-05 12:10:46,111 | INFO | Energy plant mažeikiai_wf already has station mapping
+2026-06-05 12:10:46,112 | INFO | Checking station mapping for energy plant: jurbarkas_wf
+2026-06-05 12:10:46,125 | INFO | Energy plant jurbarkas_wf already has station mapping
+2026-06-05 12:10:46,126 | INFO | Checking station mapping for energy plant: kretinga_wf
+2026-06-05 12:10:46,137 | INFO | Energy plant kretinga_wf already has station mapping
+2026-06-05 12:10:46,138 | INFO | Checking station mapping for energy plant: test_wf
+2026-06-05 12:10:46,151 | INFO | Energy plant test_wf already has station mapping
+2026-06-05 12:10:46,152 | INFO | Updating forecast place mappings
+2026-06-05 12:10:46,164 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-05 12:10:46,166 | INFO | Checking forecast place mapping for energy plant: mažeikiai_wf
+2026-06-05 12:10:46,183 | INFO | Energy plant mažeikiai_wf already has forecast place mapping
+2026-06-05 12:10:46,183 | INFO | Checking forecast place mapping for energy plant: jurbarkas_wf
+2026-06-05 12:10:46,198 | INFO | Energy plant jurbarkas_wf already has forecast place mapping
+2026-06-05 12:10:46,198 | INFO | Checking forecast place mapping for energy plant: kretinga_wf
+2026-06-05 12:10:46,213 | INFO | Energy plant kretinga_wf already has forecast place mapping
+2026-06-05 12:10:46,213 | INFO | Checking forecast place mapping for energy plant: test_wf
+2026-06-05 12:10:46,230 | INFO | Energy plant test_wf already has forecast place mapping
+2026-06-05 12:10:46,230 | INFO | Fetching observations
+2026-06-05 12:10:46,241 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-05 12:10:46,242 | INFO | Fetching observations for energy plant: mažeikiai_wf
+2026-06-05 12:10:46,242 | INFO | Checking latest API data for energy plant: mažeikiai_wf
+2026-06-05 12:10:46,256 | INFO | Station code: mazeikiu-ams
+2026-06-05 12:10:47,349 | INFO | Observation status: 200
+2026-06-05 12:10:47,400 | INFO | Latest obs API: 2026-06-05 09:00:00
+2026-06-05 12:10:47,401 | INFO | Latest obs in file: 2026-06-05 05:00:00
+2026-06-05 12:10:47,401 | INFO | New data will be added
+2026-06-05 12:10:47,402 | INFO | Observation time from API: 2026-06-04 10:00:00
+2026-06-05 12:10:47,403 | INFO | Observation time from API: 2026-06-04 11:00:00
+2026-06-05 12:10:47,404 | INFO | Observation time from API: 2026-06-04 12:00:00
+2026-06-05 12:10:47,405 | INFO | Observation time from API: 2026-06-04 13:00:00
+2026-06-05 12:10:47,405 | INFO | Observation time from API: 2026-06-04 14:00:00
+2026-06-05 12:10:47,406 | INFO | Observation time from API: 2026-06-04 15:00:00
+2026-06-05 12:10:47,407 | INFO | Observation time from API: 2026-06-04 16:00:00
+2026-06-05 12:10:47,408 | INFO | Observation time from API: 2026-06-04 17:00:00
+2026-06-05 12:10:47,409 | INFO | Observation time from API: 2026-06-04 18:00:00
+2026-06-05 12:10:47,410 | INFO | Observation time from API: 2026-06-04 19:00:00
+2026-06-05 12:10:47,411 | INFO | Observation time from API: 2026-06-04 20:00:00
+2026-06-05 12:10:47,412 | INFO | Observation time from API: 2026-06-04 21:00:00
+2026-06-05 12:10:47,413 | INFO | Observation time from API: 2026-06-04 22:00:00
+2026-06-05 12:10:47,414 | INFO | Observation time from API: 2026-06-04 23:00:00
+2026-06-05 12:10:47,414 | INFO | Observation time from API: 2026-06-05 00:00:00
+2026-06-05 12:10:47,415 | INFO | Observation time from API: 2026-06-05 01:00:00
+2026-06-05 12:10:47,415 | INFO | Observation time from API: 2026-06-05 02:00:00
+2026-06-05 12:10:47,416 | INFO | Observation time from API: 2026-06-05 03:00:00
+2026-06-05 12:10:47,417 | INFO | Observation time from API: 2026-06-05 04:00:00
+2026-06-05 12:10:47,417 | INFO | Observation time from API: 2026-06-05 05:00:00
+2026-06-05 12:10:47,418 | INFO | Observation time from API: 2026-06-05 06:00:00
+2026-06-05 12:10:47,418 | INFO | Observation is newer than file
+2026-06-05 12:10:47,419 | INFO | Observation time from API: 2026-06-05 07:00:00
+2026-06-05 12:10:47,420 | INFO | Observation is newer than file
+2026-06-05 12:10:47,421 | INFO | Observation time from API: 2026-06-05 08:00:00
+2026-06-05 12:10:47,421 | INFO | Observation is newer than file
+2026-06-05 12:10:47,422 | INFO | Observation time from API: 2026-06-05 09:00:00
+2026-06-05 12:10:47,422 | INFO | Observation is newer than file
+2026-06-05 12:10:47,424 | INFO | Number of observations from API: 4
+2026-06-05 12:10:47,449 | INFO | Number of observations in file: 255
+2026-06-05 12:10:47,456 | INFO | Number of new observations after deduplication: 4
+2026-06-05 12:10:47,616 | INFO | Fetching observations for energy plant: jurbarkas_wf
+2026-06-05 12:10:47,619 | INFO | Checking latest API data for energy plant: jurbarkas_wf
+2026-06-05 12:10:47,628 | INFO | Station code: mazeikiu-ams
+2026-06-05 12:10:49,327 | INFO | Observation status: 200
+2026-06-05 12:10:49,378 | INFO | Latest obs API: 2026-06-05 09:00:00
+2026-06-05 12:10:49,379 | INFO | Latest obs in file: 2026-06-05 05:00:00
+2026-06-05 12:10:49,379 | INFO | New data will be added
+2026-06-05 12:10:49,380 | INFO | Observation time from API: 2026-06-04 10:00:00
+2026-06-05 12:10:49,381 | INFO | Observation time from API: 2026-06-04 11:00:00
+2026-06-05 12:10:49,382 | INFO | Observation time from API: 2026-06-04 12:00:00
+2026-06-05 12:10:49,383 | INFO | Observation time from API: 2026-06-04 13:00:00
+2026-06-05 12:10:49,383 | INFO | Observation time from API: 2026-06-04 14:00:00
+2026-06-05 12:10:49,385 | INFO | Observation time from API: 2026-06-04 15:00:00
+2026-06-05 12:10:49,386 | INFO | Observation time from API: 2026-06-04 16:00:00
+2026-06-05 12:10:49,386 | INFO | Observation time from API: 2026-06-04 17:00:00
+2026-06-05 12:10:49,387 | INFO | Observation time from API: 2026-06-04 18:00:00
+2026-06-05 12:10:49,388 | INFO | Observation time from API: 2026-06-04 19:00:00
+2026-06-05 12:10:49,389 | INFO | Observation time from API: 2026-06-04 20:00:00
+2026-06-05 12:10:49,390 | INFO | Observation time from API: 2026-06-04 21:00:00
+2026-06-05 12:10:49,391 | INFO | Observation time from API: 2026-06-04 22:00:00
+2026-06-05 12:10:49,391 | INFO | Observation time from API: 2026-06-04 23:00:00
+2026-06-05 12:10:49,392 | INFO | Observation time from API: 2026-06-05 00:00:00
+2026-06-05 12:10:49,393 | INFO | Observation time from API: 2026-06-05 01:00:00
+2026-06-05 12:10:49,394 | INFO | Observation time from API: 2026-06-05 02:00:00
+2026-06-05 12:10:49,395 | INFO | Observation time from API: 2026-06-05 03:00:00
+2026-06-05 12:10:49,396 | INFO | Observation time from API: 2026-06-05 04:00:00
+2026-06-05 12:10:49,397 | INFO | Observation time from API: 2026-06-05 05:00:00
+2026-06-05 12:10:49,398 | INFO | Observation time from API: 2026-06-05 06:00:00
+2026-06-05 12:10:49,398 | INFO | Observation is newer than file
+2026-06-05 12:10:49,399 | INFO | Observation time from API: 2026-06-05 07:00:00
+2026-06-05 12:10:49,399 | INFO | Observation is newer than file
+2026-06-05 12:10:49,400 | INFO | Observation time from API: 2026-06-05 08:00:00
+2026-06-05 12:10:49,400 | INFO | Observation is newer than file
+2026-06-05 12:10:49,401 | INFO | Observation time from API: 2026-06-05 09:00:00
+2026-06-05 12:10:49,401 | INFO | Observation is newer than file
+2026-06-05 12:10:49,402 | INFO | Number of observations from API: 4
+2026-06-05 12:10:49,433 | INFO | Number of observations in file: 259
+2026-06-05 12:10:49,438 | INFO | Number of new observations after deduplication: 4
+2026-06-05 12:10:49,501 | INFO | Fetching observations for energy plant: kretinga_wf
+2026-06-05 12:10:49,501 | INFO | Checking latest API data for energy plant: kretinga_wf
+2026-06-05 12:10:49,509 | INFO | Station code: kretingos-ams
+2026-06-05 12:10:50,293 | INFO | Observation status: 200
+2026-06-05 12:10:50,367 | INFO | Latest obs API: 2026-06-05 09:00:00
+2026-06-05 12:10:50,368 | INFO | Latest obs in file: 2026-06-05 05:00:00
+2026-06-05 12:10:50,368 | INFO | New data will be added
+2026-06-05 12:10:50,370 | INFO | Observation time from API: 2026-06-04 10:00:00
+2026-06-05 12:10:50,371 | INFO | Observation time from API: 2026-06-04 11:00:00
+2026-06-05 12:10:50,372 | INFO | Observation time from API: 2026-06-04 12:00:00
+2026-06-05 12:10:50,373 | INFO | Observation time from API: 2026-06-04 13:00:00
+2026-06-05 12:10:50,374 | INFO | Observation time from API: 2026-06-04 14:00:00
+2026-06-05 12:10:50,375 | INFO | Observation time from API: 2026-06-04 15:00:00
+2026-06-05 12:10:50,377 | INFO | Observation time from API: 2026-06-04 16:00:00
+2026-06-05 12:10:50,380 | INFO | Observation time from API: 2026-06-04 17:00:00
+2026-06-05 12:10:50,381 | INFO | Observation time from API: 2026-06-04 18:00:00
+2026-06-05 12:10:50,383 | INFO | Observation time from API: 2026-06-04 19:00:00
+2026-06-05 12:10:50,385 | INFO | Observation time from API: 2026-06-04 20:00:00
+2026-06-05 12:10:50,386 | INFO | Observation time from API: 2026-06-04 21:00:00
+2026-06-05 12:10:50,388 | INFO | Observation time from API: 2026-06-04 22:00:00
+2026-06-05 12:10:50,389 | INFO | Observation time from API: 2026-06-04 23:00:00
+2026-06-05 12:10:50,389 | INFO | Observation time from API: 2026-06-05 00:00:00
+2026-06-05 12:10:50,390 | INFO | Observation time from API: 2026-06-05 01:00:00
+2026-06-05 12:10:50,391 | INFO | Observation time from API: 2026-06-05 02:00:00
+2026-06-05 12:10:50,392 | INFO | Observation time from API: 2026-06-05 03:00:00
+2026-06-05 12:10:50,392 | INFO | Observation time from API: 2026-06-05 04:00:00
+2026-06-05 12:10:50,393 | INFO | Observation time from API: 2026-06-05 05:00:00
+2026-06-05 12:10:50,395 | INFO | Observation time from API: 2026-06-05 06:00:00
+2026-06-05 12:10:50,395 | INFO | Observation is newer than file
+2026-06-05 12:10:50,395 | INFO | No sea level pressure available for observation 2026-06-05 06:00:00
+2026-06-05 12:10:50,397 | INFO | Observation time from API: 2026-06-05 07:00:00
+2026-06-05 12:10:50,397 | INFO | Observation is newer than file
+2026-06-05 12:10:50,397 | INFO | No sea level pressure available for observation 2026-06-05 07:00:00
+2026-06-05 12:10:50,398 | INFO | Observation time from API: 2026-06-05 08:00:00
+2026-06-05 12:10:50,398 | INFO | Observation is newer than file
+2026-06-05 12:10:50,398 | INFO | No sea level pressure available for observation 2026-06-05 08:00:00
+2026-06-05 12:10:50,400 | INFO | Observation time from API: 2026-06-05 09:00:00
+2026-06-05 12:10:50,400 | INFO | Observation is newer than file
+2026-06-05 12:10:50,401 | INFO | No sea level pressure available for observation 2026-06-05 09:00:00
+2026-06-05 12:10:50,402 | INFO | Number of observations from API: 4
+2026-06-05 12:10:50,428 | INFO | Number of observations in file: 263
+2026-06-05 12:10:50,430 | INFO | Number of new observations after deduplication: 4
+2026-06-05 12:10:50,499 | INFO | Fetching observations for energy plant: test_wf
+2026-06-05 12:10:50,500 | INFO | Checking latest API data for energy plant: test_wf
+2026-06-05 12:10:50,507 | INFO | Station code: klaipedos-ams
+2026-06-05 12:10:51,096 | INFO | Observation status: 200
+2026-06-05 12:10:51,159 | INFO | Latest obs API: 2026-06-05 09:00:00
+2026-06-05 12:10:51,159 | INFO | Latest obs in file: 2026-06-05 05:00:00
+2026-06-05 12:10:51,160 | INFO | New data will be added
+2026-06-05 12:10:51,162 | INFO | Observation time from API: 2026-06-04 10:00:00
+2026-06-05 12:10:51,163 | INFO | Observation time from API: 2026-06-04 11:00:00
+2026-06-05 12:10:51,165 | INFO | Observation time from API: 2026-06-04 12:00:00
+2026-06-05 12:10:51,167 | INFO | Observation time from API: 2026-06-04 13:00:00
+2026-06-05 12:10:51,169 | INFO | Observation time from API: 2026-06-04 14:00:00
+2026-06-05 12:10:51,169 | INFO | Observation time from API: 2026-06-04 15:00:00
+2026-06-05 12:10:51,170 | INFO | Observation time from API: 2026-06-04 16:00:00
+2026-06-05 12:10:51,171 | INFO | Observation time from API: 2026-06-04 17:00:00
+2026-06-05 12:10:51,172 | INFO | Observation time from API: 2026-06-04 18:00:00
+2026-06-05 12:10:51,173 | INFO | Observation time from API: 2026-06-04 19:00:00
+2026-06-05 12:10:51,174 | INFO | Observation time from API: 2026-06-04 20:00:00
+2026-06-05 12:10:51,175 | INFO | Observation time from API: 2026-06-04 21:00:00
+2026-06-05 12:10:51,177 | INFO | Observation time from API: 2026-06-04 22:00:00
+2026-06-05 12:10:51,180 | INFO | Observation time from API: 2026-06-04 23:00:00
+2026-06-05 12:10:51,182 | INFO | Observation time from API: 2026-06-05 00:00:00
+2026-06-05 12:10:51,184 | INFO | Observation time from API: 2026-06-05 01:00:00
+2026-06-05 12:10:51,186 | INFO | Observation time from API: 2026-06-05 02:00:00
+2026-06-05 12:10:51,186 | INFO | Observation time from API: 2026-06-05 03:00:00
+2026-06-05 12:10:51,187 | INFO | Observation time from API: 2026-06-05 04:00:00
+2026-06-05 12:10:51,188 | INFO | Observation time from API: 2026-06-05 05:00:00
+2026-06-05 12:10:51,189 | INFO | Observation time from API: 2026-06-05 06:00:00
+2026-06-05 12:10:51,189 | INFO | Observation is newer than file
+2026-06-05 12:10:51,190 | INFO | Observation time from API: 2026-06-05 07:00:00
+2026-06-05 12:10:51,190 | INFO | Observation is newer than file
+2026-06-05 12:10:51,191 | INFO | Observation time from API: 2026-06-05 08:00:00
+2026-06-05 12:10:51,191 | INFO | Observation is newer than file
+2026-06-05 12:10:51,192 | INFO | Observation time from API: 2026-06-05 09:00:00
+2026-06-05 12:10:51,192 | INFO | Observation is newer than file
+2026-06-05 12:10:51,194 | INFO | Number of observations from API: 4
+2026-06-05 12:10:51,238 | INFO | Number of observations in file: 267
+2026-06-05 12:10:51,242 | INFO | Number of new observations after deduplication: 4
+2026-06-05 12:10:51,374 | INFO | Fetching forecasts
+2026-06-05 12:10:51,385 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-05 12:10:51,386 | INFO | Fetching forecasts for energy plant: mažeikiai_wf
+2026-06-05 12:10:51,393 | INFO | Place code: pikeliai
+2026-06-05 12:10:52,154 | INFO | Forecast status: 200
+2026-06-05 12:10:52,192 | INFO | Number of forecasts from API: 86
+2026-06-05 12:10:52,344 | INFO | Number of new forecasts after deduplication: 86
+2026-06-05 12:10:52,627 | INFO | Fetching forecasts for energy plant: jurbarkas_wf
+2026-06-05 12:10:52,637 | INFO | Place code: pikeliai
+2026-06-05 12:10:53,363 | INFO | Forecast status: 200
+2026-06-05 12:10:53,397 | INFO | Number of forecasts from API: 86
+2026-06-05 12:10:53,553 | INFO | Number of new forecasts after deduplication: 86
+2026-06-05 12:10:53,826 | INFO | Fetching forecasts for energy plant: kretinga_wf
+2026-06-05 12:10:53,832 | INFO | Place code: kveciai
+2026-06-05 12:10:54,493 | INFO | Forecast status: 200
+2026-06-05 12:10:54,552 | INFO | Number of forecasts from API: 86
+2026-06-05 12:10:54,724 | INFO | Number of new forecasts after deduplication: 86
+2026-06-05 12:10:54,965 | INFO | Fetching forecasts for energy plant: test_wf
+2026-06-05 12:10:54,973 | INFO | Place code: jonusai
+2026-06-05 12:10:55,606 | INFO | Forecast status: 200
+2026-06-05 12:10:55,648 | INFO | Number of forecasts from API: 87
+2026-06-05 12:10:55,834 | INFO | Number of new forecasts after deduplication: 87
+2026-06-05 12:10:56,184 | INFO | Analyzing observations
+2026-06-05 12:10:56,315 | INFO | Analyzing only new rows that were not already analyzed
+2026-06-05 12:10:56,433 | INFO | New rows analyzed: 16
+2026-06-05 12:10:56,434 | INFO | Analyzing forecasts
+2026-06-05 12:10:56,863 | INFO | Analyzing only new forecast rows that were not already analyzed
+2026-06-05 12:10:57,192 | INFO | New forecast rows analyzed: 345

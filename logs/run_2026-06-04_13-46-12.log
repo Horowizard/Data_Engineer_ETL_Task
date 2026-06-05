@@ -1,0 +1,89 @@
+2026-06-04 13:46:12,092 | INFO | Logging started
+2026-06-04 13:46:12,093 | INFO | Starting pipeline
+2026-06-04 13:46:12,489 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-04 13:46:12,489 | INFO | Checking station mapping for energy plant: mažeikiai_wf
+2026-06-04 13:46:12,499 | INFO | Energy plant mažeikiai_wf already has station mapping
+2026-06-04 13:46:12,499 | INFO | Checking station mapping for energy plant: jurbarkas_wf
+2026-06-04 13:46:12,509 | INFO | Energy plant jurbarkas_wf already has station mapping
+2026-06-04 13:46:12,509 | INFO | Checking station mapping for energy plant: kretinga_wf
+2026-06-04 13:46:12,522 | INFO | Energy plant kretinga_wf already has station mapping
+2026-06-04 13:46:12,522 | INFO | Checking station mapping for energy plant: test_wf
+2026-06-04 13:46:12,536 | INFO | Energy plant test_wf already has station mapping
+2026-06-04 13:46:12,547 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-04 13:46:12,548 | INFO | Checking forecast place mapping for energy plant: mažeikiai_wf
+2026-06-04 13:46:12,560 | INFO | Energy plant mažeikiai_wf already has forecast place mapping
+2026-06-04 13:46:12,560 | INFO | Checking forecast place mapping for energy plant: jurbarkas_wf
+2026-06-04 13:46:12,572 | INFO | Energy plant jurbarkas_wf already has forecast place mapping
+2026-06-04 13:46:12,572 | INFO | Checking forecast place mapping for energy plant: kretinga_wf
+2026-06-04 13:46:12,583 | INFO | Energy plant kretinga_wf already has forecast place mapping
+2026-06-04 13:46:12,584 | INFO | Checking forecast place mapping for energy plant: test_wf
+2026-06-04 13:46:12,601 | INFO | Energy plant test_wf already has forecast place mapping
+2026-06-04 13:46:12,602 | INFO | Updating station mappings
+2026-06-04 13:46:12,603 | INFO | Updating forecast place mappings
+2026-06-04 13:46:12,614 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-04 13:46:12,615 | INFO | Fetching observations for energy plant: mažeikiai_wf
+2026-06-04 13:46:12,615 | INFO | Checking latest API data for energy plant: mažeikiai_wf
+2026-06-04 13:46:12,629 | INFO | Station code: mazeikiu-ams
+2026-06-04 13:46:13,429 | INFO | Observation status: 200
+2026-06-04 13:46:13,431 | INFO | Observation available
+2026-06-04 13:46:13,484 | INFO | Latest obs API: 2026-06-04 10:00:00
+2026-06-04 13:46:13,485 | INFO | Latest obs in file: 2026-06-04 10:00:00
+2026-06-04 13:46:13,485 | INFO | Newest observation already in data file, skipping
+2026-06-04 13:46:13,486 | INFO | Fetching observations for energy plant: jurbarkas_wf
+2026-06-04 13:46:13,486 | INFO | Checking latest API data for energy plant: jurbarkas_wf
+2026-06-04 13:46:13,497 | INFO | Station code: mazeikiu-ams
+2026-06-04 13:46:14,263 | INFO | Observation status: 200
+2026-06-04 13:46:14,263 | INFO | Observation available
+2026-06-04 13:46:14,310 | INFO | Latest obs API: 2026-06-04 10:00:00
+2026-06-04 13:46:14,311 | INFO | Latest obs in file: 2026-06-04 10:00:00
+2026-06-04 13:46:14,312 | INFO | Newest observation already in data file, skipping
+2026-06-04 13:46:14,313 | INFO | Fetching observations for energy plant: kretinga_wf
+2026-06-04 13:46:14,313 | INFO | Checking latest API data for energy plant: kretinga_wf
+2026-06-04 13:46:14,326 | INFO | Station code: kretingos-ams
+2026-06-04 13:46:15,074 | INFO | Observation status: 200
+2026-06-04 13:46:15,075 | INFO | Observation available
+2026-06-04 13:46:15,117 | INFO | Latest obs API: 2026-06-04 10:00:00
+2026-06-04 13:46:15,117 | INFO | Latest obs in file: 2026-06-04 10:00:00
+2026-06-04 13:46:15,118 | INFO | Newest observation already in data file, skipping
+2026-06-04 13:46:15,118 | INFO | Fetching observations for energy plant: test_wf
+2026-06-04 13:46:15,119 | INFO | Checking latest API data for energy plant: test_wf
+2026-06-04 13:46:15,133 | INFO | Station code: klaipedos-ams
+2026-06-04 13:46:15,939 | INFO | Observation status: 200
+2026-06-04 13:46:15,939 | INFO | Observation available
+2026-06-04 13:46:15,975 | INFO | Latest obs API: 2026-06-04 10:00:00
+2026-06-04 13:46:15,976 | INFO | Latest obs in file: 2026-06-04 10:00:00
+2026-06-04 13:46:15,976 | INFO | Newest observation already in data file, skipping
+2026-06-04 13:46:15,977 | INFO | Fetching observations
+2026-06-04 13:46:15,986 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-04 13:46:15,986 | INFO | Fetching forecasts for energy plant: mažeikiai_wf
+2026-06-04 13:46:15,997 | INFO | Place code: pikeliai
+2026-06-04 13:46:16,788 | INFO | Forecast status: 200
+2026-06-04 13:46:16,788 | INFO | Forecast available
+2026-06-04 13:46:16,858 | INFO | Number of forecasts from API: 80
+2026-06-04 13:46:17,013 | INFO | Number of new forecasts after deduplication: 0
+2026-06-04 13:46:17,313 | INFO | Fetching forecasts for energy plant: jurbarkas_wf
+2026-06-04 13:46:17,324 | INFO | Place code: pikeliai
+2026-06-04 13:46:18,111 | INFO | Forecast status: 200
+2026-06-04 13:46:18,112 | INFO | Forecast available
+2026-06-04 13:46:18,193 | INFO | Number of forecasts from API: 80
+2026-06-04 13:46:18,387 | INFO | Number of new forecasts after deduplication: 0
+2026-06-04 13:46:18,661 | INFO | Fetching forecasts for energy plant: kretinga_wf
+2026-06-04 13:46:18,671 | INFO | Place code: kveciai
+2026-06-04 13:46:19,536 | INFO | Forecast status: 200
+2026-06-04 13:46:19,536 | INFO | Forecast available
+2026-06-04 13:46:19,592 | INFO | Number of forecasts from API: 80
+2026-06-04 13:46:19,761 | INFO | Number of new forecasts after deduplication: 0
+2026-06-04 13:46:19,997 | INFO | Fetching forecasts for energy plant: test_wf
+2026-06-04 13:46:20,006 | INFO | Place code: jonusai
+2026-06-04 13:46:20,875 | INFO | Forecast status: 200
+2026-06-04 13:46:20,875 | INFO | Forecast available
+2026-06-04 13:46:20,936 | INFO | Number of forecasts from API: 80
+2026-06-04 13:46:21,091 | INFO | Number of new forecasts after deduplication: 0
+2026-06-04 13:46:21,334 | INFO | Fetching forecasts
+2026-06-04 13:46:21,463 | INFO | Analyzing only new rows that were not already analyzed
+2026-06-04 13:46:21,570 | INFO | New rows analyzed: 0
+2026-06-04 13:46:21,571 | INFO | Analyzing observations
+2026-06-04 13:46:21,857 | INFO | Analyzing only new forecast rows that were not already analyzed
+2026-06-04 13:46:22,100 | INFO | New forecast rows analyzed: 0
+2026-06-04 13:46:22,101 | INFO | Analyzing forecasts
+2026-06-04 13:46:22,101 | INFO | Pipeline finished

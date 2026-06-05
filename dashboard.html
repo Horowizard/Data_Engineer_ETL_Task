@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Forecast Air Density Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      --bg: #f5f7f2;
+      --panel: #ffffff;
+      --ink: #1f2a24;
+      --muted: #66756c;
+      --line: #d9e1da;
+      --plant: #2f7d57;
+      --station: #2f5f9f;
+      --place: #b06a2c;
+      --good: #2f7d57;
+      --mid: #c58b2a;
+      --low: #b84a3a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header { padding: 28px 32px 18px; }
+
+    h1 { margin: 0 0 8px; font-size: 30px; }
+
+    .subtitle {
+      max-width: 980px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.1fr) minmax(380px, 0.9fr);
+      gap: 20px;
+      padding: 0 32px 32px;
+    }
+
+    #map {
+      min-height: 720px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #dfe8df;
+    }
+
+    .side { display: flex; flex-direction: column; gap: 14px; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .metric { padding: 14px; }
+
+    .metric-value { display: block; font-size: 22px; font-weight: 700; }
+
+    .metric-label {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card { padding: 16px; margin-bottom: 14px; }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .scores {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .score {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fafcf9;
+    }
+
+    .score strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .score span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .score-good strong { color: var(--good); }
+    .score-mid strong { color: var(--mid); }
+    .score-low strong { color: var(--low); }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #edf2ee;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .forecast-row {
+      display: grid;
+      grid-template-columns: 94px 1fr 82px;
+      gap: 10px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #e8eee8;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--plant);
+    }
+
+    .forecast-chart {
+      width: 100%;
+      height: 130px;
+      margin: 8px 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdfb;
+    }
+
+    .chart-grid {
+      stroke: #e1e8e2;
+      stroke-width: 1;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: var(--plant);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-point {
+      fill: var(--panel);
+      stroke: var(--plant);
+      stroke-width: 2;
+    }
+
+    .chart-label {
+      fill: var(--muted);
+      font-size: 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+      border-radius: 50%;
+      vertical-align: -1px;
+    }
+
+    .plant-dot,
+    .station-dot,
+    .place-dot {
+      width: 16px;
+      height: 16px;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+
+    .plant-dot { background: var(--plant); }
+    .station-dot { background: var(--station); }
+    .place-dot { background: var(--place); }
+
+    .source {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      #map { min-height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Air Density Score Near Energy Plants</h1>
+    <p class="subtitle">
+      Scores compare calculated air density with standard sea-level air density
+      of 1.225 kg/m3. A score of 100 is standard; higher is better for wind power
+      potential. Generated at 2026-06-05 15:12:14.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div id="map" aria-label="Map of Lithuania with energy plants, weather stations, and forecast places"></div>
+    </section>
+
+    <aside class="side">
+      <div class="summary" id="summary"></div>
+      <div class="legend">
+        <span><span class="dot" style="background: var(--plant);"></span>Energy plant</span>
+        <span><span class="dot" style="background: var(--station);"></span>Weather station</span>
+        <span><span class="dot" style="background: var(--place);"></span>Forecast place</span>
+      </div>
+      <div id="cards"></div>
+      <p class="source">
+        Source files: input.xlsx, closest_weather_stations_and_places.xlsx, analyzed_data.xlsx,
+        analyzed_forecast_data.xlsx. Current score uses the latest analyzed observation;
+        upcoming score averages the next forecast rows shown for each plant.
+      </p>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const dashboardData = [
+      {
+            "plant_id": "mažeikiai_wf",
+            "plant_latitude": 56.4142606,
+            "plant_longitude": 22.1420786,
+            "current_observation": {
+                  "time": "2026-06-05 12:00:00",
+                  "air_density": 1.1763,
+                  "air_density_score": 96.0,
+                  "temperature": 24.6,
+                  "pressure": 1011.0,
+                  "relative_humidity": 48
+            },
+            "upcoming_score": 98.2,
+            "station_code": "mazeikiu-ams",
+            "station_name": "Mažeikių AMS",
+            "station_latitude": 56.353885,
+            "station_longitude": 22.317683,
+            "station_distance_km": 12.76,
+            "place_code": "pikeliai",
+            "place_name": "Pikeliai",
+            "place_latitude": 56.41772,
+            "place_longitude": 22.10702,
+            "place_distance_km": 2.2,
+            "forecast_created_at": "2026-06-05 10:17:36",
+            "forecast": [
+                  {
+                        "time": "2026-06-05 13:00:00",
+                        "air_density": 1.1821,
+                        "air_density_score": 96.5,
+                        "temperature": 23.1,
+                        "pressure": 1011,
+                        "relative_humidity": 54
+                  },
+                  {
+                        "time": "2026-06-05 14:00:00",
+                        "air_density": 1.1818,
+                        "air_density_score": 96.5,
+                        "temperature": 22.9,
+                        "pressure": 1010,
+                        "relative_humidity": 54
+                  },
+                  {
+                        "time": "2026-06-05 15:00:00",
+                        "air_density": 1.1842,
+                        "air_density_score": 96.7,
+                        "temperature": 22.3,
+                        "pressure": 1010,
+                        "relative_humidity": 56
+                  },
+                  {
+                        "time": "2026-06-05 16:00:00",
+                        "air_density": 1.1869,
+                        "air_density_score": 96.9,
+                        "temperature": 21.5,
+                        "pressure": 1010,
+                        "relative_humidity": 63
+                  },
+                  {
+                        "time": "2026-06-05 17:00:00",
+                        "air_density": 1.1911,
+                        "air_density_score": 97.2,
+                        "temperature": 20.2,
+                        "pressure": 1010,
+                        "relative_humidity": 78
+                  },
+                  {
+                        "time": "2026-06-05 18:00:00",
+                        "air_density": 1.1934,
+                        "air_density_score": 97.4,
+                        "temperature": 19.3,
+                        "pressure": 1009,
+                        "relative_humidity": 84
+                  },
+                  {
+                        "time": "2026-06-05 19:00:00",
+                        "air_density": 1.1986,
+                        "air_density_score": 97.8,
+                        "temperature": 18.2,
+                        "pressure": 1010,
+                        "relative_humidity": 96
+                  },
+                  {
+                        "time": "2026-06-05 20:00:00",
+                        "air_density": 1.2189,
+                        "air_density_score": 99.5,
+                        "temperature": 14.1,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 21:00:00",
+                        "air_density": 1.2195,
+                        "air_density_score": 99.6,
+                        "temperature": 13.7,
+                        "pressure": 1010,
+                        "relative_humidity": 98
+                  },
+                  {
+                        "time": "2026-06-05 22:00:00",
+                        "air_density": 1.2215,
+                        "air_density_score": 99.7,
+                        "temperature": 13.3,
+                        "pressure": 1010,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 23:00:00",
+                        "air_density": 1.2265,
+                        "air_density_score": 100.1,
+                        "temperature": 12.5,
+                        "pressure": 1011,
+                        "relative_humidity": 96
+                  },
+                  {
+                        "time": "2026-06-06 00:00:00",
+                        "air_density": 1.2278,
+                        "air_density_score": 100.2,
+                        "temperature": 12.5,
+                        "pressure": 1012,
+                        "relative_humidity": 96
+                  }
+            ]
+      },
+      {
+            "plant_id": "jurbarkas_wf",
+            "plant_latitude": 56.4055646,
+            "plant_longitude": 22.1243683,
+            "current_observation": {
+                  "time": "2026-06-05 12:00:00",
+                  "air_density": 1.1763,
+                  "air_density_score": 96.0,
+                  "temperature": 24.6,
+                  "pressure": 1011.0,
+                  "relative_humidity": 48
+            },
+            "upcoming_score": 98.2,
+            "station_code": "mazeikiu-ams",
+            "station_name": "Mažeikių AMS",
+            "station_latitude": 56.353885,
+            "station_longitude": 22.317683,
+            "station_distance_km": 13.26,
+            "place_code": "pikeliai",
+            "place_name": "Pikeliai",
+            "place_latitude": 56.41772,
+            "place_longitude": 22.10702,
+            "place_distance_km": 1.73,
+            "forecast_created_at": "2026-06-05 10:17:36",
+            "forecast": [
+                  {
+                        "time": "2026-06-05 13:00:00",
+                        "air_density": 1.1821,
+                        "air_density_score": 96.5,
+                        "temperature": 23.1,
+                        "pressure": 1011,
+                        "relative_humidity": 54
+                  },
+                  {
+                        "time": "2026-06-05 14:00:00",
+                        "air_density": 1.1818,
+                        "air_density_score": 96.5,
+                        "temperature": 22.9,
+                        "pressure": 1010,
+                        "relative_humidity": 54
+                  },
+                  {
+                        "time": "2026-06-05 15:00:00",
+                        "air_density": 1.1842,
+                        "air_density_score": 96.7,
+                        "temperature": 22.3,
+                        "pressure": 1010,
+                        "relative_humidity": 56
+                  },
+                  {
+                        "time": "2026-06-05 16:00:00",
+                        "air_density": 1.1869,
+                        "air_density_score": 96.9,
+                        "temperature": 21.5,
+                        "pressure": 1010,
+                        "relative_humidity": 63
+                  },
+                  {
+                        "time": "2026-06-05 17:00:00",
+                        "air_density": 1.1911,
+                        "air_density_score": 97.2,
+                        "temperature": 20.2,
+                        "pressure": 1010,
+                        "relative_humidity": 78
+                  },
+                  {
+                        "time": "2026-06-05 18:00:00",
+                        "air_density": 1.1934,
+                        "air_density_score": 97.4,
+                        "temperature": 19.3,
+                        "pressure": 1009,
+                        "relative_humidity": 84
+                  },
+                  {
+                        "time": "2026-06-05 19:00:00",
+                        "air_density": 1.1986,
+                        "air_density_score": 97.8,
+                        "temperature": 18.2,
+                        "pressure": 1010,
+                        "relative_humidity": 96
+                  },
+                  {
+                        "time": "2026-06-05 20:00:00",
+                        "air_density": 1.2189,
+                        "air_density_score": 99.5,
+                        "temperature": 14.1,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 21:00:00",
+                        "air_density": 1.2195,
+                        "air_density_score": 99.6,
+                        "temperature": 13.7,
+                        "pressure": 1010,
+                        "relative_humidity": 98
+                  },
+                  {
+                        "time": "2026-06-05 22:00:00",
+                        "air_density": 1.2215,
+                        "air_density_score": 99.7,
+                        "temperature": 13.3,
+                        "pressure": 1010,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 23:00:00",
+                        "air_density": 1.2265,
+                        "air_density_score": 100.1,
+                        "temperature": 12.5,
+                        "pressure": 1011,
+                        "relative_humidity": 96
+                  },
+                  {
+                        "time": "2026-06-06 00:00:00",
+                        "air_density": 1.2278,
+                        "air_density_score": 100.2,
+                        "temperature": 12.5,
+                        "pressure": 1012,
+                        "relative_humidity": 96
+                  }
+            ]
+      },
+      {
+            "plant_id": "kretinga_wf",
+            "plant_latitude": 55.9087246,
+            "plant_longitude": 21.1745461,
+            "current_observation": {
+                  "time": "2026-06-05 12:00:00",
+                  "air_density": null,
+                  "air_density_score": null,
+                  "temperature": 19.4,
+                  "pressure": null,
+                  "relative_humidity": 73
+            },
+            "upcoming_score": 99.3,
+            "station_code": "kretingos-ams",
+            "station_name": "Kretingos AMS",
+            "station_latitude": 55.894089,
+            "station_longitude": 21.27306,
+            "station_distance_km": 6.37,
+            "place_code": "kveciai",
+            "place_name": "Kveciai",
+            "place_latitude": 55.91117,
+            "place_longitude": 21.19161,
+            "place_distance_km": 1.1,
+            "forecast_created_at": "2026-06-05 10:17:36",
+            "forecast": [
+                  {
+                        "time": "2026-06-05 13:00:00",
+                        "air_density": 1.1883,
+                        "air_density_score": 97.0,
+                        "temperature": 21.6,
+                        "pressure": 1011,
+                        "relative_humidity": 57
+                  },
+                  {
+                        "time": "2026-06-05 14:00:00",
+                        "air_density": 1.1889,
+                        "air_density_score": 97.1,
+                        "temperature": 21.2,
+                        "pressure": 1010,
+                        "relative_humidity": 57
+                  },
+                  {
+                        "time": "2026-06-05 15:00:00",
+                        "air_density": 1.1954,
+                        "air_density_score": 97.6,
+                        "temperature": 19.6,
+                        "pressure": 1010,
+                        "relative_humidity": 63
+                  },
+                  {
+                        "time": "2026-06-05 16:00:00",
+                        "air_density": 1.2124,
+                        "air_density_score": 99.0,
+                        "temperature": 15.7,
+                        "pressure": 1011,
+                        "relative_humidity": 85
+                  },
+                  {
+                        "time": "2026-06-05 17:00:00",
+                        "air_density": 1.2218,
+                        "air_density_score": 99.7,
+                        "temperature": 13.5,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 18:00:00",
+                        "air_density": 1.2227,
+                        "air_density_score": 99.8,
+                        "temperature": 13.3,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 19:00:00",
+                        "air_density": 1.2244,
+                        "air_density_score": 100.0,
+                        "temperature": 13.2,
+                        "pressure": 1012,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 20:00:00",
+                        "air_density": 1.2246,
+                        "air_density_score": 100.0,
+                        "temperature": 12.9,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 21:00:00",
+                        "air_density": 1.2268,
+                        "air_density_score": 100.1,
+                        "temperature": 12.7,
+                        "pressure": 1012,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 22:00:00",
+                        "air_density": 1.2272,
+                        "air_density_score": 100.2,
+                        "temperature": 12.6,
+                        "pressure": 1012,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 23:00:00",
+                        "air_density": 1.2284,
+                        "air_density_score": 100.3,
+                        "temperature": 12.6,
+                        "pressure": 1013,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-06 00:00:00",
+                        "air_density": 1.2284,
+                        "air_density_score": 100.3,
+                        "temperature": 12.6,
+                        "pressure": 1013,
+                        "relative_humidity": 98
+                  }
+            ]
+      },
+      {
+            "plant_id": "test_wf",
+            "plant_latitude": 55.7087246,
+            "plant_longitude": 21.2745461,
+            "current_observation": {
+                  "time": "2026-06-05 12:00:00",
+                  "air_density": 1.2089,
+                  "air_density_score": 98.7,
+                  "temperature": 16.5,
+                  "pressure": 1011.5,
+                  "relative_humidity": 90
+            },
+            "upcoming_score": 99.1,
+            "station_code": "klaipedos-ams",
+            "station_name": "Klaipėdos AMS",
+            "station_latitude": 55.73135,
+            "station_longitude": 21.09157,
+            "station_distance_km": 11.77,
+            "place_code": "jonusai",
+            "place_name": "Jonušai",
+            "place_latitude": 55.7108,
+            "place_longitude": 21.2788,
+            "place_distance_km": 0.35,
+            "forecast_created_at": "2026-06-05 10:17:36",
+            "forecast": [
+                  {
+                        "time": "2026-06-05 13:00:00",
+                        "air_density": 1.1842,
+                        "air_density_score": 96.7,
+                        "temperature": 22.1,
+                        "pressure": 1010,
+                        "relative_humidity": 63
+                  },
+                  {
+                        "time": "2026-06-05 14:00:00",
+                        "air_density": 1.1821,
+                        "air_density_score": 96.5,
+                        "temperature": 22.6,
+                        "pressure": 1010,
+                        "relative_humidity": 62
+                  },
+                  {
+                        "time": "2026-06-05 15:00:00",
+                        "air_density": 1.1914,
+                        "air_density_score": 97.3,
+                        "temperature": 20.5,
+                        "pressure": 1010,
+                        "relative_humidity": 63
+                  },
+                  {
+                        "time": "2026-06-05 16:00:00",
+                        "air_density": 1.2113,
+                        "air_density_score": 98.9,
+                        "temperature": 15.6,
+                        "pressure": 1010,
+                        "relative_humidity": 89
+                  },
+                  {
+                        "time": "2026-06-05 17:00:00",
+                        "air_density": 1.219,
+                        "air_density_score": 99.5,
+                        "temperature": 13.9,
+                        "pressure": 1010,
+                        "relative_humidity": 93
+                  },
+                  {
+                        "time": "2026-06-05 18:00:00",
+                        "air_density": 1.2227,
+                        "air_density_score": 99.8,
+                        "temperature": 13.3,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 19:00:00",
+                        "air_density": 1.2236,
+                        "air_density_score": 99.9,
+                        "temperature": 13.1,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 20:00:00",
+                        "air_density": 1.2236,
+                        "air_density_score": 99.9,
+                        "temperature": 13.1,
+                        "pressure": 1011,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 21:00:00",
+                        "air_density": 1.2263,
+                        "air_density_score": 100.1,
+                        "temperature": 12.8,
+                        "pressure": 1012,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 22:00:00",
+                        "air_density": 1.2268,
+                        "air_density_score": 100.1,
+                        "temperature": 12.7,
+                        "pressure": 1012,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-05 23:00:00",
+                        "air_density": 1.228,
+                        "air_density_score": 100.2,
+                        "temperature": 12.7,
+                        "pressure": 1013,
+                        "relative_humidity": 97
+                  },
+                  {
+                        "time": "2026-06-06 00:00:00",
+                        "air_density": 1.2274,
+                        "air_density_score": 100.2,
+                        "temperature": 12.8,
+                        "pressure": 1013,
+                        "relative_humidity": 98
+                  }
+            ]
+      }
+];
+
+    const colors = {
+      plant: "#2f7d57",
+      station: "#2f5f9f",
+      place: "#b06a2c"
+    };
+
+    function markerIcon(className) {
+      return L.divIcon({
+        className: "",
+        html: `<div class="${className}"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+    }
+
+    function shortTime(value) {
+      if (!value) return "n/a";
+      const date = new Date(value.replace(" ", "T") + "Z");
+      return date.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function scoreClass(score) {
+      if (score === null || score === undefined) return "";
+      if (score >= 100) return "score-good";
+      if (score >= 97) return "score-mid";
+      return "score-low";
+    }
+
+    function formatScore(score) {
+      return score === null || score === undefined ? "n/a" : score.toFixed(1);
+    }
+
+    function forecastScoreChart(rows) {
+      const scores = rows
+        .map((row) => row.air_density_score)
+        .filter((score) => score !== null && score !== undefined);
+
+      if (!scores.length) {
+        return "<p class='source'>No forecast score chart available.</p>";
+      }
+
+      const width = 360;
+      const height = 130;
+      const padding = 26;
+      const minScore = Math.floor(Math.min(...scores) - 1);
+      const maxScore = Math.ceil(Math.max(...scores) + 1);
+      const range = maxScore - minScore || 1;
+
+      const points = rows.map((row, index) => {
+        const x = padding + (index * (width - padding * 2)) / Math.max(rows.length - 1, 1);
+        const score = row.air_density_score ?? minScore;
+        const y = height - padding - ((score - minScore) / range) * (height - padding * 2);
+        return { x, y, score, time: row.time };
+      });
+
+      const polyline = points.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
+      const circles = points.map((point) => `
+        <circle class="chart-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3">
+          <title>${shortTime(point.time)}: ${formatScore(point.score)}</title>
+        </circle>
+      `).join("");
+      const labelStep = Math.max(1, Math.ceil(points.length / 4));
+      const timeLabels = points.map((point, index) => {
+        if (index % labelStep !== 0 && index !== points.length - 1) {
+          return "";
+        }
+
+        return `
+          <text class="chart-label" x="${point.x.toFixed(1)}" y="${height - 5}" text-anchor="middle">
+            ${shortTime(point.time)}
+          </text>
+        `;
+      }).join("");
+
+      return `
+        <svg class="forecast-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Forecast score chart">
+          <line class="chart-grid" x1="${padding}" y1="${padding}" x2="${width - padding}" y2="${padding}"></line>
+          <line class="chart-grid" x1="${padding}" y1="${height - padding - 10}" x2="${width - padding}" y2="${height - padding - 10}"></line>
+          <text class="chart-label" x="${padding}" y="15">${maxScore}</text>
+          <text class="chart-label" x="${padding}" y="${height - 28}">${minScore}</text>
+          <polyline class="chart-line" points="${polyline}"></polyline>
+          ${circles}
+          ${timeLabels}
+        </svg>
+      `;
+    }
+
+    const map = L.map("map", { scrollWheelZoom: true }).setView([55.7, 23.8], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    const bounds = [];
+
+    dashboardData.forEach((item) => {
+      const plantLatLng = [item.plant_latitude, item.plant_longitude];
+      const stationLatLng = [item.station_latitude, item.station_longitude];
+      const placeLatLng = [item.place_latitude, item.place_longitude];
+
+      bounds.push(plantLatLng);
+
+      L.marker(plantLatLng, { icon: markerIcon("plant-dot") })
+        .addTo(map)
+        .bindPopup(`<strong>${item.plant_id}</strong><br>Current score: ${formatScore(item.current_observation?.air_density_score)}<br>Upcoming score: ${formatScore(item.upcoming_score)}`);
+
+      if (item.station_latitude && item.station_longitude) {
+        bounds.push(stationLatLng);
+        L.marker(stationLatLng, { icon: markerIcon("station-dot") })
+          .addTo(map)
+          .bindPopup(`<strong>${item.station_name}</strong><br>${item.station_code}<br>${item.station_distance_km} km from plant`);
+        L.polyline([plantLatLng, stationLatLng], { color: colors.station, weight: 2, opacity: 0.65, dashArray: "5,7" }).addTo(map);
+      }
+
+      if (item.place_latitude && item.place_longitude) {
+        bounds.push(placeLatLng);
+        L.marker(placeLatLng, { icon: markerIcon("place-dot") })
+          .addTo(map)
+          .bindPopup(`<strong>${item.place_name}</strong><br>${item.place_code}<br>${item.place_distance_km} km from plant`);
+        L.polyline([plantLatLng, placeLatLng], { color: colors.place, weight: 2, opacity: 0.75 }).addTo(map);
+      }
+    });
+
+    if (bounds.length) {
+      map.fitBounds(bounds, { padding: [40, 40] });
+    }
+
+    const currentScores = dashboardData
+      .map((item) => item.current_observation?.air_density_score)
+      .filter((value) => value !== null && value !== undefined);
+    const upcomingScores = dashboardData
+      .map((item) => item.upcoming_score)
+      .filter((value) => value !== null && value !== undefined);
+    const avg = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+
+    document.getElementById("summary").innerHTML = `
+      <div class="metric">
+        <span class="metric-value">${dashboardData.length}</span>
+        <span class="metric-label">Energy plants</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">${formatScore(avg(currentScores))}</span>
+        <span class="metric-label">Avg current score</span>
+      </div>
+      <div class="metric">
+        <span class="metric-value">${formatScore(avg(upcomingScores))}</span>
+        <span class="metric-label">Avg upcoming score</span>
+      </div>
+    `;
+
+    const cards = document.getElementById("cards");
+
+    dashboardData.forEach((item) => {
+      const current = item.current_observation;
+      const card = document.createElement("section");
+      card.className = "card";
+
+      const rows = item.forecast.map((row) => {
+        const pct = Math.max(0, Math.min(125, row.air_density_score || 0));
+        return `
+          <div class="forecast-row">
+            <span>${shortTime(row.time)}</span>
+            <span class="bar-track"><span class="bar" style="width: ${Math.max(8, pct / 1.25).toFixed(1)}%;"></span></span>
+            <strong>${formatScore(row.air_density_score)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="card-header">
+          <h2>${item.plant_id}</h2>
+        </div>
+        <div class="scores">
+          <div class="score ${scoreClass(current?.air_density_score)}">
+            <strong>${formatScore(current?.air_density_score)}</strong>
+            <span>Current score</span>
+          </div>
+          <div class="score ${scoreClass(item.upcoming_score)}">
+            <strong>${formatScore(item.upcoming_score)}</strong>
+            <span>Upcoming score</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            Latest observation<br>
+            <span class="tag">${current?.time || "n/a"}</span>
+          </div>
+          <div>
+            Current air density<br>
+            <span class="tag">${current?.air_density?.toFixed(4) || "n/a"} kg/m3</span>
+          </div>
+          <div>
+            Closest station<br>
+            <span class="tag">${item.station_name} (${item.station_distance_km ?? "n/a"} km)</span>
+          </div>
+          <div>
+            Closest forecast place<br>
+            <span class="tag">${item.place_name} (${item.place_distance_km ?? "n/a"} km)</span>
+          </div>
+          <div>
+            Forecast created<br>
+            <span class="tag">${item.forecast_created_at || "n/a"}</span>
+          </div>
+          <div>
+            Forecast rows shown<br>
+            <span class="tag">${item.forecast.length}</span>
+          </div>
+        </div>
+        <div aria-label="Upcoming air density scores">
+          ${forecastScoreChart(item.forecast)}
+          ${rows || "<p class='source'>No forecast rows available.</p>"}
+        </div>
+      `;
+
+      cards.appendChild(card);
+    });
+  </script>
+</body>
+</html>
