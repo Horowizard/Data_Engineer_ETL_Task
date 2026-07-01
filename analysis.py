@@ -22,7 +22,7 @@ def analyze_data(analyze_all_rows=False):
     key_columns = [
         "energy_plant_code",
         "weather_station_code",
-        "observation_time_stamp",
+        "observation_time_utc",
     ]
 
     if analyze_all_rows:

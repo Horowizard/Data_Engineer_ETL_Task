@@ -71,7 +71,7 @@ observations and forecasts are appended to the existing raw data files, and
 duplicate rows are removed using stable key columns:
 
 - Observations: `energy_plant_code`, `weather_station_code`,
-  `observation_time_stamp`
+  `observation_time_utc`
 - Forecasts: `energy_plant_code`, `place_code`, `forecast_created_at`,
   `forecast_target_time`
 

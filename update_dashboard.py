@@ -68,11 +68,11 @@ def latest_observation_for_plant(analyzed_data, plant_id):
     if plant_data.empty:
         return None
 
-    plant_data["observation_time_stamp"] = pd.to_datetime(plant_data["observation_time_stamp"])
-    latest = plant_data.sort_values("observation_time_stamp", ascending=False).iloc[0]
+    plant_data["observation_time_utc"] = pd.to_datetime(plant_data["observation_time_utc"])
+    latest = plant_data.sort_values("observation_time_utc", ascending=False).iloc[0]
 
     return {
-        "time": format_timestamp(latest["observation_time_stamp"]),
+        "time": format_timestamp(latest["observation_time_utc"]),
         "air_density": rounded_value(latest["air_density"], 4),
         "air_density_score": score_air_density(latest["air_density"]),
         "temperature": clean_value(latest["temperature"]),

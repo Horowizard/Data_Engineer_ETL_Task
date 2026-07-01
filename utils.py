@@ -1,12 +1,15 @@
 """
 To do:
-- restructure add_new_observations_to_file
+- restructure insert_new_observations_to_db
 """
 
 import pandas as pd
 import ast
 from pathlib import Path
 import logging
+from bronze_db_management import insert_raw_obs, insert_bronze_observation_rejects, validate_bronze_observation_row
+import datetime
+import json
 
 def load_excel(path):
     """
@@ -51,7 +54,7 @@ def get_forecast_place_from_energy_plant_code(energy_plant_code):
             closest_place_code = row["closest_place_code"]
             return closest_place_code
 
-def add_new_observations_to_file(observations, observation_last_in_file, energy_plant_code, station_code):
+def insert_new_observations_to_db(observations, observation_last_in_file, energy_plant_code, station_code):
     """
     Append new observation records to raw_data.xlsx.
 
@@ -63,92 +66,64 @@ def add_new_observations_to_file(observations, observation_last_in_file, energy_
 
     # Only checks newer data, doesn't backfill
 
-    rows = []
+    now = datetime.datetime.now()
 
-    if observation_last_in_file != None:
+    valid_rows = []
+    invalid_rows = []
 
-        for observation in observations:
+    for observation in observations:
 
-            if observation["observationTimeUtc"] is None:
-                logging.info(f"No observation time available for observation {observation['observationTimeUtc']}")
-                continue
-
-            observation_time = pd.to_datetime(observation["observationTimeUtc"])
-
-            logging.info(f"Observation time from API: {observation_time}")
-
-            if observation_time > observation_last_in_file:
-
-                logging.info("Observation is newer than file")
-
-                # Validate data 
-                if observation["airTemperature"] is None:
-                    logging.info(f"No air temperature available for observation {observation['observationTimeUtc']}")
-                if observation["relativeHumidity"] is None:
-                    logging.info(f"No relative humidity available for observation {observation['observationTimeUtc']}")
-                if observation["seaLevelPressure"] is None:
-                    logging.info(f"No sea level pressure available for observation {observation['observationTimeUtc']}")
-
-                rows.append({
-                    "energy_plant_code": energy_plant_code,
-                    "weather_station_code": station_code,
-                    "raw_json": observation,
-                    "observation_time_stamp": observation_time,
-                    "temperature": observation["airTemperature"],
-                    "relative_humidity": observation["relativeHumidity"],
-                    "pressure": observation["seaLevelPressure"],
-                    "condition": observation["conditionCode"]
-                })
-
-    else:
-
-        for observation in observations:
-
-            observation_time = pd.to_datetime(observation["observationTimeUtc"])
-
-            # Validate data 
-            if observation["airTemperature"] is None:
-                logging.info(f"No air temperature available for observation {observation['observationTimeUtc']}")
-            if observation["relativeHumidity"] is None:
-                logging.info(f"No relative humidity available for observation {observation['observationTimeUtc']}")
-            if observation["seaLevelPressure"] is None:
-                logging.info(f"No sea level pressure available for observation {observation['observationTimeUtc']}")
-
-            logging.info(f"Observation time from API: {observation_time}")  
-
-            logging.info("No data for this plant was available yet, appending all latest data")
-
-            rows.append({
+        row = {
                 "energy_plant_code": energy_plant_code,
                 "weather_station_code": station_code,
-                "raw_json": observation,
-                "observation_time_stamp": observation_time,
-                "temperature": observation["airTemperature"],
-                "relative_humidity": observation["relativeHumidity"],
-                "pressure": observation["seaLevelPressure"],
-                "condition": observation["conditionCode"]
+                "payload": observation,
+                "observation_time_utc": observation.get("observationTimeUtc"),
+                "ingested_at": now,
+            }
+
+        # Validate data
+        errors = validate_bronze_observation_row(row)
+
+        if errors:
+            invalid_rows.append((row, errors))
+            continue
+
+
+        observation_time = pd.to_datetime(observation["observationTimeUtc"])
+
+        logging.info(f"Observation time from API: {observation_time}")
+
+        if observation_time > observation_last_in_file or observation_time==None:
+
+            logging.info("Observation is newer than file")
+
+            valid_rows.append({
+                "energy_plant_code": energy_plant_code,
+                "weather_station_code": station_code,
+                "payload": observation,
+                "observation_time_utc": observation_time,
+                "ingested_at": now,
             })
 
-    new_data = pd.DataFrame(rows)
-    logging.info(f"Number of observations from API: {len(new_data)}")
+        else:
+            logging.info("Record already in DB, skipping")
 
-    data = load_excel("raw_data.xlsx")
+    # Insert to DB
 
-    logging.info(f"Number of observations in file: {len(data)}")
+    if invalid_rows:
+        n_invalid_rows = len(invalid_rows)
 
-    updated_data = pd.concat([data, new_data], ignore_index=True)
-    # Remove duplicates
-    updated_data = updated_data.drop_duplicates(
-        subset=["energy_plant_code", "weather_station_code", "observation_time_stamp"],
-        keep="last",
-    )
+        logging.warning(f"Inserting {n_invalid_rows} invalid bronze observations")
+        logging.info("Trying to save rejected raw observations to DB")
+        insert_bronze_observation_rejects(invalid_rows)
+        logging.info("Saved rejected raw observations to DB")
 
-    logging.info(f"Number of new observations after deduplication: {len(updated_data) - len(data)}")
+    if valid_rows:
+        logging.info("Trying to save raw observations to DB")
+        insert_raw_obs(valid_rows)
+        logging.info("Saved to DB")
 
-    try:
-        updated_data.to_excel("raw_data.xlsx", index=False)
-    except Exception as e:
-        logging.info(f"Could not save new energy plant. Error: {e}")
+
 
 
 
