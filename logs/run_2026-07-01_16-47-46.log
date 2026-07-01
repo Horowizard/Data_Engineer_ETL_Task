@@ -1,0 +1,57 @@
+2026-07-01 16:47:46,653 | INFO | Logging started
+2026-07-01 16:47:46,654 | INFO | Starting pipeline
+2026-07-01 16:47:46,654 | INFO | Updating station mappings
+2026-07-01 16:47:47,091 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:47:47,092 | INFO | Checking station mapping for energy plant: mažeikiai_wf
+2026-07-01 16:47:47,103 | INFO | Energy plant mažeikiai_wf already has station mapping
+2026-07-01 16:47:47,103 | INFO | Checking station mapping for energy plant: jurbarkas_wf
+2026-07-01 16:47:47,112 | INFO | Energy plant jurbarkas_wf already has station mapping
+2026-07-01 16:47:47,112 | INFO | Checking station mapping for energy plant: kretinga_wf
+2026-07-01 16:47:47,125 | INFO | Energy plant kretinga_wf already has station mapping
+2026-07-01 16:47:47,125 | INFO | Checking station mapping for energy plant: test_wf
+2026-07-01 16:47:47,132 | INFO | Energy plant test_wf already has station mapping
+2026-07-01 16:47:47,133 | INFO | Updating forecast place mappings
+2026-07-01 16:47:47,143 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:47:47,144 | INFO | Checking forecast place mapping for energy plant: mažeikiai_wf
+2026-07-01 16:47:47,158 | INFO | Energy plant mažeikiai_wf already has forecast place mapping
+2026-07-01 16:47:47,158 | INFO | Checking forecast place mapping for energy plant: jurbarkas_wf
+2026-07-01 16:47:47,168 | INFO | Energy plant jurbarkas_wf already has forecast place mapping
+2026-07-01 16:47:47,169 | INFO | Checking forecast place mapping for energy plant: kretinga_wf
+2026-07-01 16:47:47,178 | INFO | Energy plant kretinga_wf already has forecast place mapping
+2026-07-01 16:47:47,178 | INFO | Checking forecast place mapping for energy plant: test_wf
+2026-07-01 16:47:47,186 | INFO | Energy plant test_wf already has forecast place mapping
+2026-07-01 16:47:47,186 | INFO | Fetching observations
+2026-07-01 16:47:47,198 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:47:47,198 | INFO | Fetching observations for energy plant: mažeikiai_wf
+2026-07-01 16:47:47,199 | INFO | Checking latest API data for energy plant: mažeikiai_wf
+2026-07-01 16:47:47,209 | INFO | Station code: mazeikiu-ams
+2026-07-01 16:47:48,358 | INFO | Observation status: 200
+2026-07-01 16:47:48,389 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:47:48,390 | INFO | Latest obs in DB: 2026-07-01 13:00:00
+2026-07-01 16:47:48,391 | INFO | Newest observation already in data file, skipping
+2026-07-01 16:47:48,391 | INFO | Fetching observations for energy plant: jurbarkas_wf
+2026-07-01 16:47:48,391 | INFO | Checking latest API data for energy plant: jurbarkas_wf
+2026-07-01 16:47:48,411 | INFO | Station code: mazeikiu-ams
+2026-07-01 16:47:49,394 | INFO | Observation status: 200
+2026-07-01 16:47:49,402 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:47:49,403 | INFO | Latest obs in DB: 2026-07-01 13:00:00
+2026-07-01 16:47:49,403 | INFO | Newest observation already in data file, skipping
+2026-07-01 16:47:49,404 | INFO | Fetching observations for energy plant: kretinga_wf
+2026-07-01 16:47:49,405 | INFO | Checking latest API data for energy plant: kretinga_wf
+2026-07-01 16:47:49,418 | INFO | Station code: kretingos-ams
+2026-07-01 16:47:50,511 | INFO | Observation status: 200
+2026-07-01 16:47:50,519 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:47:50,519 | INFO | Latest obs in DB: 2026-07-01 13:00:00
+2026-07-01 16:47:50,520 | INFO | Newest observation already in data file, skipping
+2026-07-01 16:47:50,521 | INFO | Fetching observations for energy plant: test_wf
+2026-07-01 16:47:50,521 | INFO | Checking latest API data for energy plant: test_wf
+2026-07-01 16:47:50,537 | INFO | Station code: klaipedos-ams
+2026-07-01 16:47:51,506 | INFO | Observation status: 200
+2026-07-01 16:47:51,513 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:47:51,514 | INFO | Latest obs in DB: 2026-07-01 13:00:00
+2026-07-01 16:47:51,514 | INFO | Newest observation already in data file, skipping
+2026-07-01 16:47:51,515 | INFO | Transforming bronze observations to silver
+2026-07-01 16:47:51,530 | INFO | Bronze observation rows to process for silver: 289
+2026-07-01 16:47:52,225 | WARNING | Inserting 73 invalid silver observations
+2026-07-01 16:47:52,248 | INFO | Inserting 216 silver observations
+2026-07-01 16:47:52,268 | INFO | Silver observation processing complete. Valid: 216, invalid: 73

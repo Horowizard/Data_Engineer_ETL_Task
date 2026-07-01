@@ -1,0 +1,260 @@
+2026-07-01 16:14:12,644 | INFO | Logging started
+2026-07-01 16:14:12,645 | INFO | Starting pipeline
+2026-07-01 16:14:12,645 | INFO | Updating station mappings
+2026-07-01 16:14:12,951 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:14:12,952 | INFO | Checking station mapping for energy plant: mažeikiai_wf
+2026-07-01 16:14:12,960 | INFO | Energy plant mažeikiai_wf already has station mapping
+2026-07-01 16:14:12,960 | INFO | Checking station mapping for energy plant: jurbarkas_wf
+2026-07-01 16:14:12,970 | INFO | Energy plant jurbarkas_wf already has station mapping
+2026-07-01 16:14:12,972 | INFO | Checking station mapping for energy plant: kretinga_wf
+2026-07-01 16:14:12,982 | INFO | Energy plant kretinga_wf already has station mapping
+2026-07-01 16:14:12,982 | INFO | Checking station mapping for energy plant: test_wf
+2026-07-01 16:14:12,990 | INFO | Energy plant test_wf already has station mapping
+2026-07-01 16:14:12,990 | INFO | Updating forecast place mappings
+2026-07-01 16:14:12,998 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:14:12,998 | INFO | Checking forecast place mapping for energy plant: mažeikiai_wf
+2026-07-01 16:14:13,008 | INFO | Energy plant mažeikiai_wf already has forecast place mapping
+2026-07-01 16:14:13,009 | INFO | Checking forecast place mapping for energy plant: jurbarkas_wf
+2026-07-01 16:14:13,019 | INFO | Energy plant jurbarkas_wf already has forecast place mapping
+2026-07-01 16:14:13,019 | INFO | Checking forecast place mapping for energy plant: kretinga_wf
+2026-07-01 16:14:13,028 | INFO | Energy plant kretinga_wf already has forecast place mapping
+2026-07-01 16:14:13,029 | INFO | Checking forecast place mapping for energy plant: test_wf
+2026-07-01 16:14:13,038 | INFO | Energy plant test_wf already has forecast place mapping
+2026-07-01 16:14:13,039 | INFO | Fetching observations
+2026-07-01 16:14:13,046 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-07-01 16:14:13,046 | INFO | Fetching observations for energy plant: mažeikiai_wf
+2026-07-01 16:14:13,047 | INFO | Checking latest API data for energy plant: mažeikiai_wf
+2026-07-01 16:14:13,055 | INFO | Station code: mazeikiu-ams
+2026-07-01 16:14:14,335 | INFO | Observation status: 200
+2026-07-01 16:14:14,346 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:14:14,346 | INFO | Latest obs in DB: 2026-06-30 14:00:00
+2026-07-01 16:14:14,347 | INFO | New data will be added
+2026-07-01 16:14:14,350 | INFO | Observation time from API: 2026-06-30 14:00:00
+2026-07-01 16:14:14,351 | INFO | Record already in DB, skipping
+2026-07-01 16:14:14,354 | INFO | Observation time from API: 2026-06-30 15:00:00
+2026-07-01 16:14:14,355 | INFO | Observation is newer than file
+2026-07-01 16:14:14,358 | INFO | Observation time from API: 2026-06-30 16:00:00
+2026-07-01 16:14:14,359 | INFO | Observation is newer than file
+2026-07-01 16:14:14,361 | INFO | Observation time from API: 2026-06-30 17:00:00
+2026-07-01 16:14:14,362 | INFO | Observation is newer than file
+2026-07-01 16:14:14,366 | INFO | Observation time from API: 2026-06-30 18:00:00
+2026-07-01 16:14:14,366 | INFO | Observation is newer than file
+2026-07-01 16:14:14,369 | INFO | Observation time from API: 2026-06-30 19:00:00
+2026-07-01 16:14:14,370 | INFO | Observation is newer than file
+2026-07-01 16:14:14,374 | INFO | Observation time from API: 2026-06-30 20:00:00
+2026-07-01 16:14:14,374 | INFO | Observation is newer than file
+2026-07-01 16:14:14,378 | INFO | Observation time from API: 2026-06-30 21:00:00
+2026-07-01 16:14:14,378 | INFO | Observation is newer than file
+2026-07-01 16:14:14,380 | INFO | Observation time from API: 2026-06-30 22:00:00
+2026-07-01 16:14:14,380 | INFO | Observation is newer than file
+2026-07-01 16:14:14,382 | INFO | Observation time from API: 2026-06-30 23:00:00
+2026-07-01 16:14:14,383 | INFO | Observation is newer than file
+2026-07-01 16:14:14,386 | INFO | Observation time from API: 2026-07-01 00:00:00
+2026-07-01 16:14:14,387 | INFO | Observation is newer than file
+2026-07-01 16:14:14,391 | INFO | Observation time from API: 2026-07-01 01:00:00
+2026-07-01 16:14:14,391 | INFO | Observation is newer than file
+2026-07-01 16:14:14,395 | INFO | Observation time from API: 2026-07-01 02:00:00
+2026-07-01 16:14:14,396 | INFO | Observation is newer than file
+2026-07-01 16:14:14,399 | INFO | Observation time from API: 2026-07-01 03:00:00
+2026-07-01 16:14:14,399 | INFO | Observation is newer than file
+2026-07-01 16:14:14,402 | INFO | Observation time from API: 2026-07-01 04:00:00
+2026-07-01 16:14:14,402 | INFO | Observation is newer than file
+2026-07-01 16:14:14,404 | INFO | Observation time from API: 2026-07-01 05:00:00
+2026-07-01 16:14:14,404 | INFO | Observation is newer than file
+2026-07-01 16:14:14,407 | INFO | Observation time from API: 2026-07-01 06:00:00
+2026-07-01 16:14:14,408 | INFO | Observation is newer than file
+2026-07-01 16:14:14,410 | INFO | Observation time from API: 2026-07-01 07:00:00
+2026-07-01 16:14:14,410 | INFO | Observation is newer than file
+2026-07-01 16:14:14,412 | INFO | Observation time from API: 2026-07-01 08:00:00
+2026-07-01 16:14:14,413 | INFO | Observation is newer than file
+2026-07-01 16:14:14,414 | INFO | Observation time from API: 2026-07-01 09:00:00
+2026-07-01 16:14:14,415 | INFO | Observation is newer than file
+2026-07-01 16:14:14,416 | INFO | Observation time from API: 2026-07-01 10:00:00
+2026-07-01 16:14:14,417 | INFO | Observation is newer than file
+2026-07-01 16:14:14,418 | INFO | Observation time from API: 2026-07-01 11:00:00
+2026-07-01 16:14:14,419 | INFO | Observation is newer than file
+2026-07-01 16:14:14,421 | INFO | Observation time from API: 2026-07-01 12:00:00
+2026-07-01 16:14:14,421 | INFO | Observation is newer than file
+2026-07-01 16:14:14,423 | INFO | Observation time from API: 2026-07-01 13:00:00
+2026-07-01 16:14:14,423 | INFO | Observation is newer than file
+2026-07-01 16:14:14,423 | INFO | Trying to save rejected raw observations to DB
+2026-07-01 16:14:14,424 | INFO | Saved rejected raw observations to DB
+2026-07-01 16:14:14,424 | INFO | Trying to save raw observations to DB
+2026-07-01 16:14:14,433 | INFO | Saved to DB
+2026-07-01 16:14:14,434 | INFO | Fetching observations for energy plant: jurbarkas_wf
+2026-07-01 16:14:14,434 | INFO | Checking latest API data for energy plant: jurbarkas_wf
+2026-07-01 16:14:14,448 | INFO | Station code: mazeikiu-ams
+2026-07-01 16:14:15,070 | INFO | Observation status: 200
+2026-07-01 16:14:15,081 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:14:15,081 | INFO | Latest obs in DB: 2026-06-30 14:00:00
+2026-07-01 16:14:15,081 | INFO | New data will be added
+2026-07-01 16:14:15,084 | INFO | Observation time from API: 2026-06-30 14:00:00
+2026-07-01 16:14:15,084 | INFO | Record already in DB, skipping
+2026-07-01 16:14:15,087 | INFO | Observation time from API: 2026-06-30 15:00:00
+2026-07-01 16:14:15,087 | INFO | Observation is newer than file
+2026-07-01 16:14:15,089 | INFO | Observation time from API: 2026-06-30 16:00:00
+2026-07-01 16:14:15,090 | INFO | Observation is newer than file
+2026-07-01 16:14:15,092 | INFO | Observation time from API: 2026-06-30 17:00:00
+2026-07-01 16:14:15,092 | INFO | Observation is newer than file
+2026-07-01 16:14:15,094 | INFO | Observation time from API: 2026-06-30 18:00:00
+2026-07-01 16:14:15,095 | INFO | Observation is newer than file
+2026-07-01 16:14:15,097 | INFO | Observation time from API: 2026-06-30 19:00:00
+2026-07-01 16:14:15,097 | INFO | Observation is newer than file
+2026-07-01 16:14:15,100 | INFO | Observation time from API: 2026-06-30 20:00:00
+2026-07-01 16:14:15,100 | INFO | Observation is newer than file
+2026-07-01 16:14:15,102 | INFO | Observation time from API: 2026-06-30 21:00:00
+2026-07-01 16:14:15,103 | INFO | Observation is newer than file
+2026-07-01 16:14:15,105 | INFO | Observation time from API: 2026-06-30 22:00:00
+2026-07-01 16:14:15,105 | INFO | Observation is newer than file
+2026-07-01 16:14:15,107 | INFO | Observation time from API: 2026-06-30 23:00:00
+2026-07-01 16:14:15,107 | INFO | Observation is newer than file
+2026-07-01 16:14:15,109 | INFO | Observation time from API: 2026-07-01 00:00:00
+2026-07-01 16:14:15,109 | INFO | Observation is newer than file
+2026-07-01 16:14:15,111 | INFO | Observation time from API: 2026-07-01 01:00:00
+2026-07-01 16:14:15,111 | INFO | Observation is newer than file
+2026-07-01 16:14:15,113 | INFO | Observation time from API: 2026-07-01 02:00:00
+2026-07-01 16:14:15,113 | INFO | Observation is newer than file
+2026-07-01 16:14:15,115 | INFO | Observation time from API: 2026-07-01 03:00:00
+2026-07-01 16:14:15,115 | INFO | Observation is newer than file
+2026-07-01 16:14:15,117 | INFO | Observation time from API: 2026-07-01 04:00:00
+2026-07-01 16:14:15,117 | INFO | Observation is newer than file
+2026-07-01 16:14:15,119 | INFO | Observation time from API: 2026-07-01 05:00:00
+2026-07-01 16:14:15,119 | INFO | Observation is newer than file
+2026-07-01 16:14:15,121 | INFO | Observation time from API: 2026-07-01 06:00:00
+2026-07-01 16:14:15,121 | INFO | Observation is newer than file
+2026-07-01 16:14:15,124 | INFO | Observation time from API: 2026-07-01 07:00:00
+2026-07-01 16:14:15,125 | INFO | Observation is newer than file
+2026-07-01 16:14:15,127 | INFO | Observation time from API: 2026-07-01 08:00:00
+2026-07-01 16:14:15,128 | INFO | Observation is newer than file
+2026-07-01 16:14:15,130 | INFO | Observation time from API: 2026-07-01 09:00:00
+2026-07-01 16:14:15,130 | INFO | Observation is newer than file
+2026-07-01 16:14:15,132 | INFO | Observation time from API: 2026-07-01 10:00:00
+2026-07-01 16:14:15,132 | INFO | Observation is newer than file
+2026-07-01 16:14:15,134 | INFO | Observation time from API: 2026-07-01 11:00:00
+2026-07-01 16:14:15,135 | INFO | Observation is newer than file
+2026-07-01 16:14:15,136 | INFO | Observation time from API: 2026-07-01 12:00:00
+2026-07-01 16:14:15,136 | INFO | Observation is newer than file
+2026-07-01 16:14:15,139 | INFO | Observation time from API: 2026-07-01 13:00:00
+2026-07-01 16:14:15,139 | INFO | Observation is newer than file
+2026-07-01 16:14:15,140 | INFO | Trying to save rejected raw observations to DB
+2026-07-01 16:14:15,140 | INFO | Saved rejected raw observations to DB
+2026-07-01 16:14:15,140 | INFO | Trying to save raw observations to DB
+2026-07-01 16:14:15,148 | INFO | Saved to DB
+2026-07-01 16:14:15,148 | INFO | Fetching observations for energy plant: kretinga_wf
+2026-07-01 16:14:15,148 | INFO | Checking latest API data for energy plant: kretinga_wf
+2026-07-01 16:14:15,159 | INFO | Station code: kretingos-ams
+2026-07-01 16:14:15,759 | INFO | Observation status: 200
+2026-07-01 16:14:15,765 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:14:15,765 | INFO | Latest obs in DB: 2026-06-30 14:00:00
+2026-07-01 16:14:15,766 | INFO | New data will be added
+2026-07-01 16:14:15,769 | INFO | Observation time from API: 2026-06-30 14:00:00
+2026-07-01 16:14:15,770 | INFO | Record already in DB, skipping
+2026-07-01 16:14:15,774 | INFO | Observation time from API: 2026-06-30 15:00:00
+2026-07-01 16:14:15,775 | INFO | Observation is newer than file
+2026-07-01 16:14:15,779 | INFO | Observation time from API: 2026-06-30 16:00:00
+2026-07-01 16:14:15,779 | INFO | Observation is newer than file
+2026-07-01 16:14:15,782 | INFO | Observation time from API: 2026-06-30 17:00:00
+2026-07-01 16:14:15,783 | INFO | Observation is newer than file
+2026-07-01 16:14:15,786 | INFO | Observation time from API: 2026-06-30 18:00:00
+2026-07-01 16:14:15,786 | INFO | Observation is newer than file
+2026-07-01 16:14:15,791 | INFO | Observation time from API: 2026-06-30 19:00:00
+2026-07-01 16:14:15,791 | INFO | Observation is newer than file
+2026-07-01 16:14:15,794 | INFO | Observation time from API: 2026-06-30 20:00:00
+2026-07-01 16:14:15,794 | INFO | Observation is newer than file
+2026-07-01 16:14:15,797 | INFO | Observation time from API: 2026-06-30 21:00:00
+2026-07-01 16:14:15,797 | INFO | Observation is newer than file
+2026-07-01 16:14:15,800 | INFO | Observation time from API: 2026-06-30 22:00:00
+2026-07-01 16:14:15,800 | INFO | Observation is newer than file
+2026-07-01 16:14:15,803 | INFO | Observation time from API: 2026-06-30 23:00:00
+2026-07-01 16:14:15,804 | INFO | Observation is newer than file
+2026-07-01 16:14:15,807 | INFO | Observation time from API: 2026-07-01 00:00:00
+2026-07-01 16:14:15,807 | INFO | Observation is newer than file
+2026-07-01 16:14:15,809 | INFO | Observation time from API: 2026-07-01 01:00:00
+2026-07-01 16:14:15,810 | INFO | Observation is newer than file
+2026-07-01 16:14:15,812 | INFO | Observation time from API: 2026-07-01 02:00:00
+2026-07-01 16:14:15,812 | INFO | Observation is newer than file
+2026-07-01 16:14:15,815 | INFO | Observation time from API: 2026-07-01 03:00:00
+2026-07-01 16:14:15,815 | INFO | Observation is newer than file
+2026-07-01 16:14:15,817 | INFO | Observation time from API: 2026-07-01 04:00:00
+2026-07-01 16:14:15,818 | INFO | Observation is newer than file
+2026-07-01 16:14:15,819 | INFO | Observation time from API: 2026-07-01 05:00:00
+2026-07-01 16:14:15,820 | INFO | Observation is newer than file
+2026-07-01 16:14:15,822 | INFO | Observation time from API: 2026-07-01 06:00:00
+2026-07-01 16:14:15,823 | INFO | Observation is newer than file
+2026-07-01 16:14:15,825 | INFO | Observation time from API: 2026-07-01 07:00:00
+2026-07-01 16:14:15,825 | INFO | Observation is newer than file
+2026-07-01 16:14:15,826 | INFO | Observation time from API: 2026-07-01 08:00:00
+2026-07-01 16:14:15,827 | INFO | Observation is newer than file
+2026-07-01 16:14:15,828 | INFO | Observation time from API: 2026-07-01 09:00:00
+2026-07-01 16:14:15,828 | INFO | Observation is newer than file
+2026-07-01 16:14:15,830 | INFO | Observation time from API: 2026-07-01 10:00:00
+2026-07-01 16:14:15,830 | INFO | Observation is newer than file
+2026-07-01 16:14:15,832 | INFO | Observation time from API: 2026-07-01 11:00:00
+2026-07-01 16:14:15,832 | INFO | Observation is newer than file
+2026-07-01 16:14:15,834 | INFO | Observation time from API: 2026-07-01 12:00:00
+2026-07-01 16:14:15,834 | INFO | Observation is newer than file
+2026-07-01 16:14:15,836 | INFO | Observation time from API: 2026-07-01 13:00:00
+2026-07-01 16:14:15,836 | INFO | Observation is newer than file
+2026-07-01 16:14:15,836 | INFO | Trying to save rejected raw observations to DB
+2026-07-01 16:14:15,836 | INFO | Saved rejected raw observations to DB
+2026-07-01 16:14:15,837 | INFO | Trying to save raw observations to DB
+2026-07-01 16:14:15,846 | INFO | Saved to DB
+2026-07-01 16:14:15,846 | INFO | Fetching observations for energy plant: test_wf
+2026-07-01 16:14:15,847 | INFO | Checking latest API data for energy plant: test_wf
+2026-07-01 16:14:15,856 | INFO | Station code: klaipedos-ams
+2026-07-01 16:14:16,442 | INFO | Observation status: 200
+2026-07-01 16:14:16,447 | INFO | Latest obs API: 2026-07-01 13:00:00
+2026-07-01 16:14:16,448 | INFO | Latest obs in DB: 2026-06-30 14:00:00
+2026-07-01 16:14:16,448 | INFO | New data will be added
+2026-07-01 16:14:16,451 | INFO | Observation time from API: 2026-06-30 14:00:00
+2026-07-01 16:14:16,452 | INFO | Record already in DB, skipping
+2026-07-01 16:14:16,454 | INFO | Observation time from API: 2026-06-30 15:00:00
+2026-07-01 16:14:16,454 | INFO | Observation is newer than file
+2026-07-01 16:14:16,456 | INFO | Observation time from API: 2026-06-30 16:00:00
+2026-07-01 16:14:16,456 | INFO | Observation is newer than file
+2026-07-01 16:14:16,458 | INFO | Observation time from API: 2026-06-30 17:00:00
+2026-07-01 16:14:16,458 | INFO | Observation is newer than file
+2026-07-01 16:14:16,460 | INFO | Observation time from API: 2026-06-30 18:00:00
+2026-07-01 16:14:16,460 | INFO | Observation is newer than file
+2026-07-01 16:14:16,463 | INFO | Observation time from API: 2026-06-30 19:00:00
+2026-07-01 16:14:16,463 | INFO | Observation is newer than file
+2026-07-01 16:14:16,466 | INFO | Observation time from API: 2026-06-30 20:00:00
+2026-07-01 16:14:16,466 | INFO | Observation is newer than file
+2026-07-01 16:14:16,470 | INFO | Observation time from API: 2026-06-30 21:00:00
+2026-07-01 16:14:16,470 | INFO | Observation is newer than file
+2026-07-01 16:14:16,475 | INFO | Observation time from API: 2026-06-30 22:00:00
+2026-07-01 16:14:16,475 | INFO | Observation is newer than file
+2026-07-01 16:14:16,478 | INFO | Observation time from API: 2026-06-30 23:00:00
+2026-07-01 16:14:16,478 | INFO | Observation is newer than file
+2026-07-01 16:14:16,481 | INFO | Observation time from API: 2026-07-01 00:00:00
+2026-07-01 16:14:16,481 | INFO | Observation is newer than file
+2026-07-01 16:14:16,483 | INFO | Observation time from API: 2026-07-01 01:00:00
+2026-07-01 16:14:16,484 | INFO | Observation is newer than file
+2026-07-01 16:14:16,486 | INFO | Observation time from API: 2026-07-01 02:00:00
+2026-07-01 16:14:16,487 | INFO | Observation is newer than file
+2026-07-01 16:14:16,489 | INFO | Observation time from API: 2026-07-01 03:00:00
+2026-07-01 16:14:16,489 | INFO | Observation is newer than file
+2026-07-01 16:14:16,492 | INFO | Observation time from API: 2026-07-01 04:00:00
+2026-07-01 16:14:16,492 | INFO | Observation is newer than file
+2026-07-01 16:14:16,493 | INFO | Observation time from API: 2026-07-01 05:00:00
+2026-07-01 16:14:16,494 | INFO | Observation is newer than file
+2026-07-01 16:14:16,495 | INFO | Observation time from API: 2026-07-01 06:00:00
+2026-07-01 16:14:16,495 | INFO | Observation is newer than file
+2026-07-01 16:14:16,497 | INFO | Observation time from API: 2026-07-01 07:00:00
+2026-07-01 16:14:16,497 | INFO | Observation is newer than file
+2026-07-01 16:14:16,498 | INFO | Observation time from API: 2026-07-01 08:00:00
+2026-07-01 16:14:16,499 | INFO | Observation is newer than file
+2026-07-01 16:14:16,500 | INFO | Observation time from API: 2026-07-01 09:00:00
+2026-07-01 16:14:16,500 | INFO | Observation is newer than file
+2026-07-01 16:14:16,502 | INFO | Observation time from API: 2026-07-01 10:00:00
+2026-07-01 16:14:16,502 | INFO | Observation is newer than file
+2026-07-01 16:14:16,505 | INFO | Observation time from API: 2026-07-01 11:00:00
+2026-07-01 16:14:16,505 | INFO | Observation is newer than file
+2026-07-01 16:14:16,507 | INFO | Observation time from API: 2026-07-01 12:00:00
+2026-07-01 16:14:16,507 | INFO | Observation is newer than file
+2026-07-01 16:14:16,508 | INFO | Observation time from API: 2026-07-01 13:00:00
+2026-07-01 16:14:16,508 | INFO | Observation is newer than file
+2026-07-01 16:14:16,508 | INFO | Trying to save rejected raw observations to DB
+2026-07-01 16:14:16,508 | INFO | Saved rejected raw observations to DB
+2026-07-01 16:14:16,509 | INFO | Trying to save raw observations to DB
+2026-07-01 16:14:16,518 | INFO | Saved to DB

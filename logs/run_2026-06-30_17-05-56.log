@@ -1,0 +1,52 @@
+2026-06-30 17:05:56,197 | INFO | Logging started
+2026-06-30 17:05:56,197 | INFO | Starting pipeline
+2026-06-30 17:05:56,197 | INFO | Updating station mappings
+2026-06-30 17:05:56,555 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-30 17:05:56,556 | INFO | Checking station mapping for energy plant: mažeikiai_wf
+2026-06-30 17:05:56,568 | INFO | Energy plant mažeikiai_wf already has station mapping
+2026-06-30 17:05:56,569 | INFO | Checking station mapping for energy plant: jurbarkas_wf
+2026-06-30 17:05:56,577 | INFO | Energy plant jurbarkas_wf already has station mapping
+2026-06-30 17:05:56,578 | INFO | Checking station mapping for energy plant: kretinga_wf
+2026-06-30 17:05:56,584 | INFO | Energy plant kretinga_wf already has station mapping
+2026-06-30 17:05:56,584 | INFO | Checking station mapping for energy plant: test_wf
+2026-06-30 17:05:56,594 | INFO | Energy plant test_wf already has station mapping
+2026-06-30 17:05:56,595 | INFO | Updating forecast place mappings
+2026-06-30 17:05:56,606 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-30 17:05:56,607 | INFO | Checking forecast place mapping for energy plant: mažeikiai_wf
+2026-06-30 17:05:56,625 | INFO | Energy plant mažeikiai_wf already has forecast place mapping
+2026-06-30 17:05:56,625 | INFO | Checking forecast place mapping for energy plant: jurbarkas_wf
+2026-06-30 17:05:56,635 | INFO | Energy plant jurbarkas_wf already has forecast place mapping
+2026-06-30 17:05:56,636 | INFO | Checking forecast place mapping for energy plant: kretinga_wf
+2026-06-30 17:05:56,644 | INFO | Energy plant kretinga_wf already has forecast place mapping
+2026-06-30 17:05:56,645 | INFO | Checking forecast place mapping for energy plant: test_wf
+2026-06-30 17:05:56,652 | INFO | Energy plant test_wf already has forecast place mapping
+2026-06-30 17:05:56,652 | INFO | Fetching observations
+2026-06-30 17:05:56,659 | INFO | Energy plant codes: ['mažeikiai_wf', 'jurbarkas_wf', 'kretinga_wf', 'test_wf']
+2026-06-30 17:05:56,660 | INFO | Fetching observations for energy plant: mažeikiai_wf
+2026-06-30 17:05:56,660 | INFO | Checking latest API data for energy plant: mažeikiai_wf
+2026-06-30 17:05:56,670 | INFO | Station code: mazeikiu-ams
+2026-06-30 17:05:57,336 | INFO | Observation status: 200
+2026-06-30 17:05:57,351 | INFO | Latest obs API: 2026-06-30 13:00:00
+2026-06-30 17:05:57,351 | INFO | Latest obs in DB: 2026-06-30 13:00:00
+2026-06-30 17:05:57,351 | INFO | Newest observation already in data file, skipping
+2026-06-30 17:05:57,351 | INFO | Fetching observations for energy plant: jurbarkas_wf
+2026-06-30 17:05:57,351 | INFO | Checking latest API data for energy plant: jurbarkas_wf
+2026-06-30 17:05:57,359 | INFO | Station code: mazeikiu-ams
+2026-06-30 17:05:57,965 | INFO | Observation status: 200
+2026-06-30 17:05:57,973 | INFO | Latest obs API: 2026-06-30 13:00:00
+2026-06-30 17:05:57,973 | INFO | Latest obs in DB: 2026-06-30 13:00:00
+2026-06-30 17:05:57,974 | INFO | Newest observation already in data file, skipping
+2026-06-30 17:05:57,974 | INFO | Fetching observations for energy plant: kretinga_wf
+2026-06-30 17:05:57,975 | INFO | Checking latest API data for energy plant: kretinga_wf
+2026-06-30 17:05:57,989 | INFO | Station code: kretingos-ams
+2026-06-30 17:05:58,570 | INFO | Observation status: 200
+2026-06-30 17:05:58,574 | INFO | Latest obs API: 2026-06-30 13:00:00
+2026-06-30 17:05:58,574 | INFO | Latest obs in DB: 2026-06-30 13:00:00
+2026-06-30 17:05:58,574 | INFO | Newest observation already in data file, skipping
+2026-06-30 17:05:58,574 | INFO | Fetching observations for energy plant: test_wf
+2026-06-30 17:05:58,574 | INFO | Checking latest API data for energy plant: test_wf
+2026-06-30 17:05:58,582 | INFO | Station code: klaipedos-ams
+2026-06-30 17:05:59,194 | INFO | Observation status: 200
+2026-06-30 17:05:59,197 | INFO | Latest obs API: 2026-06-30 13:00:00
+2026-06-30 17:05:59,198 | INFO | Latest obs in DB: 2026-06-30 13:00:00
+2026-06-30 17:05:59,198 | INFO | Newest observation already in data file, skipping
